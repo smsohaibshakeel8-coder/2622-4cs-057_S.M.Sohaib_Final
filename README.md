@@ -3,6 +3,12 @@
 A full-stack CRUD web application for managing student tasks.
 Web Technologies Lab, Final Term (BS CS, Fall 2026), Option A.
 
+## Live Links
+
+- **App:** https://student-task-tracker-beta.vercel.app
+- **API:** https://student-task-tracker-api-beta.vercel.app
+- **API tasks endpoint:** https://student-task-tracker-api-beta.vercel.app/api/tasks
+
 ## Features
 
 - Add, edit and delete tasks, with a confirmation before deleting
@@ -23,6 +29,7 @@ The frontend only calls the Express API. Only the backend connects to Supabase.
 | Frontend | React (Vite), Tailwind CSS |
 | Backend | Node.js, Express, cors, dotenv, @supabase/supabase-js |
 | Database | Supabase (PostgreSQL) |
+| Hosting | Vercel, as two projects from this repository |
 
 ## Run Locally
 
@@ -99,3 +106,26 @@ Only `title` is required. Every error is JSON, for example `{ "message": "Title 
 
 Import `backend/postman_collection.json` into Postman and run the requests in order.
 The first request saves the new task's ID for the later ones.
+
+To test the live API, change the collection's `baseUrl` variable to the live API URL.
+
+## Deployment
+
+The backend and frontend are two separate Vercel projects that import this same repository.
+
+### Backend
+
+1. In Vercel, import the repository and set **Root Directory** to `backend`.
+2. Set **Framework Preset** to Express.
+3. Add `SUPABASE_URL`, `SUPABASE_KEY` and `FRONTEND_URL` as environment variables.
+4. Deploy, then open the URL. It should return `{ "message": "Student Task Tracker API is running" }`.
+
+### Frontend
+
+1. Import the repository again and set **Root Directory** to `frontend`.
+2. Set **Framework Preset** to Vite.
+3. Add `VITE_API_URL` with the live backend URL, without a trailing slash.
+4. Deploy.
+
+Redeploy a project after changing its environment variables. Vercel redeploys both projects
+whenever a commit is pushed to `master`.
